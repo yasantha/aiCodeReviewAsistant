@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.5.5" pages="2">
+  <diagram id="arch-page" name="Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="User (Browser UI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Spring Boot App&#xa;(Auth, Project, Review APIs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="300" y="90" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="PostgreSQL&#xa;(users, projects, submissions, reviews, issues, ai_request_log)" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="660" y="90" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="OpenAI / LLM API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="660" y="250" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Bitbucket Repository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="660" y="340" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="HTTPS / REST" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="JPA / SQL" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Chat Completions API" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="3" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Git Clone (HTTPS)" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Async Review Pipeline&#xa;PENDING -&gt; COMPLETED/FAILED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="300" y="260" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="3" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="db-page" name="Database ERD">
+    <mxGraphModel dx="1042" dy="1827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="u" parent="1" style="shape=swimlane;rounded=0;whiteSpace=wrap;html=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="users&#xa;PK id&#xa;email (unique)&#xa;password_hash&#xa;role&#xa;created_at" vertex="1">
+          <mxGeometry height="170" width="220" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p" parent="1" style="shape=swimlane;rounded=0;whiteSpace=wrap;html=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" value="projects&#xa;PK id&#xa;name&#xa;description&#xa;FK owner_id -&gt; users.id&#xa;created_at" vertex="1">
+          <mxGeometry height="170" width="250" x="310" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="1" style="shape=swimlane;rounded=0;whiteSpace=wrap;html=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;" value="code_submission&#xa;PK id&#xa;FK project_id -&gt; projects.id&#xa;FK submitted_by -&gt; users.id&#xa;version_number&#xa;language&#xa;code_content&#xa;status&#xa;created_at" vertex="1">
+          <mxGeometry height="230" width="290" x="620" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="r" parent="1" style="shape=swimlane;rounded=0;whiteSpace=wrap;html=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;" value="review_result&#xa;PK id&#xa;FK submission_id (unique) -&gt; code_submission.id&#xa;maintainability_score&#xa;performance_score&#xa;security_score&#xa;overall_rating&#xa;ai_severity&#xa;created_at" vertex="1">
+          <mxGeometry height="230" width="320" x="1050" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i" parent="1" style="shape=swimlane;rounded=0;whiteSpace=wrap;html=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;" value="issue&#xa;PK id&#xa;FK review_result_id -&gt; review_result.id&#xa;source&#xa;severity&#xa;category&#xa;description&#xa;suggestion&#xa;suggested_code" vertex="1">
+          <mxGeometry height="220" width="320" x="900" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="a" parent="1" style="shape=swimlane;rounded=0;whiteSpace=wrap;html=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;" value="ai_request_log&#xa;PK id&#xa;FK submission_id -&gt; code_submission.id&#xa;requested_at&#xa;completed_at&#xa;status&#xa;prompt_excerpt&#xa;response_excerpt&#xa;error_message" vertex="1">
+          <mxGeometry height="220" width="290" x="460" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="u" style="endArrow=block;html=1;" target="p" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="u" style="endArrow=block;html=1;" target="s" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="p" style="endArrow=block;html=1;" target="s" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="s" style="endArrow=block;html=1;" target="r" value="1..1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="r" style="endArrow=block;html=1;" target="i" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="s" style="endArrow=block;html=1;" target="a" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

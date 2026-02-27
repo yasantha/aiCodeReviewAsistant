@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Review</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="container">
+    <header>
+        <h1>AI Code Review Platform</h1>
+        <p>Login, create projects, submit code, and review analysis results.</p>
+    </header>
+
+    <section class="card">
+        <h2>Authentication</h2>
+        <div class="grid two">
+            <div>
+                <label>Email</label>
+                <input id="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+                <label>Password</label>
+                <input id="password" type="password" minlength="8" placeholder="Password123!" required>
+            </div>
+        </div>
+        <div class="grid three">
+            <button id="registerBtn">Register USER</button>
+            <button id="loginBtn">Login</button>
+            <button id="logoutBtn">Logout</button>
+        </div>
+        <p class="muted">Password must be at least 8 characters. If already registered, use Login.</p>
+        <p id="authState" class="muted">Not authenticated</p>
+    </section>
+
+    <section class="card">
+        <h2>Projects</h2>
+        <div class="grid two">
+            <div>
+                <label>Project Name</label>
+                <input id="projectName" type="text" placeholder="Order Service">
+            </div>
+            <div>
+                <label>Description</label>
+                <input id="projectDesc" type="text" placeholder="Spring Boot backend">
+            </div>
+        </div>
+        <div class="grid three">
+            <button id="createProjectBtn">Create Project</button>
+            <button id="refreshProjectsBtn">Refresh Projects</button>
+            <select id="projectSelect"></select>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Submit Code (Paste)</h2>
+        <label>Language</label>
+        <input id="language" type="text" value="java">
+        <label>Code</label>
+        <textarea id="codeInput" rows="12" placeholder="Paste Java code here"></textarea>
+        <button id="submitCodeBtn">Submit Code</button>
+    </section>
+
+    <section class="card">
+        <h2>Submit from Bitbucket</h2>
+        <div class="grid two">
+            <div>
+                <label>Repo URL</label>
+                <input id="repoUrl" type="text" placeholder="https://bitbucket.org/workspace/repo.git">
+            </div>
+            <div>
+                <label>Branch</label>
+                <input id="branch" type="text" value="main">
+            </div>
+            <div>
+                <label>Sub Path</label>
+                <input id="subPath" type="text" value="src/main/java">
+            </div>
+            <div>
+                <label>Bitbucket Username</label>
+                <input id="bbUser" type="text" placeholder="username">
+            </div>
+            <div>
+                <label>Bitbucket App Password</label>
+                <input id="bbPass" type="password" placeholder="app password">
+            </div>
+        </div>
+        <button id="submitBitbucketBtn">Submit Bitbucket Repo</button>
+    </section>
+
+    <section class="card">
+        <h2>Review Dashboard</h2>
+        <div class="grid two">
+            <button id="loadHistoryBtn">Load Submission History</button>
+            <select id="submissionSelect"></select>
+        </div>
+        <div class="grid three">
+            <button id="getReviewBtn">Get Review</button>
+            <button id="pollReviewBtn">Poll Until Completed</button>
+            <button id="compareBtn">Compare Last Two</button>
+        </div>
+        <pre id="output"></pre>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
